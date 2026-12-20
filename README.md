@@ -1,6 +1,6 @@
 # Dough Spectrum Black 32 · SDR Brightness Boost R1
 
-**[Download the R1 firmware BIN](https://github.com/0x00-day/dough-es07e91-sdr-brightness/releases/download/r1/ES07E91-1.0.19-SDR-R1.bin)** · [Release notes](https://github.com/0x00-day/dough-es07e91-sdr-brightness/releases/tag/r1) · **ES07E91 only** · Based on scaler **1.0.19**
+**[Download R1 firmware (update.bin)](https://github.com/0x00-day/dough-es07e91-sdr-brightness/releases/download/r1/update.bin)** · [Release notes](https://github.com/0x00-day/dough-es07e91-sdr-brightness/releases/tag/r1) · **ES07E91 only** · Based on scaler **1.0.19**
 
 R1 targets a **25% peak brightness boost in SDR**. On the ES07E91 tested, the owner confirmed the monitor restarted with a working picture and menu. Full-screen white looked brighter, with less dimming when expanding a small white window to fill the screen.
 
@@ -9,12 +9,12 @@ R1 targets a **25% peak brightness boost in SDR**. On the ES07E91 tested, the ow
 
 ## Install
 
-1. Check the rear label for **ES07E91**. Download `ES07E91-1.0.19-SDR-R1.bin` from the release assets. No Python installation or source build is required.
-2. Copy the BIN to the root of a FAT32 USB drive and name the copy `update.bin`.
+1. Check the rear label for **ES07E91**. Download [**update.bin**](https://github.com/0x00-day/dough-es07e91-sdr-brightness/releases/download/r1/update.bin) from the release assets.
+2. Copy `update.bin` to the root of a FAT32 USB drive. If you downloaded the earlier `ES07E91-1.0.19-SDR-R1.bin` or your browser added a number, rename the file to exactly `update.bin`.
 3. Follow [Dough’s USB update procedure](https://cdn.shopify.com/s/files/1/0919/4202/7635/files/spectrum_black_32_user_manual.pdf?v=1747336191#page=50) using the port marked **Update** and **Maintenance → Initiate firmware update**. Keep power and USB connected until the monitor finishes and restarts.
 4. For the R1 curve, use **SDR**, **Picture → Brightness control → Standard** and **Maintenance → Limit brightness → Off**.
 
-The version screen still displays **V1.0.19**. Verify the BIN before renaming it.
+The version screen still displays **V1.0.19**.
 
 | R1 file | Value |
 |---|---|
@@ -41,7 +41,7 @@ All **7,396 paired offline checks** passed. The tested HDR, Tempered, Uniform an
 Use Python 3.10 or newer, the [original ES07E91 1.0.19 ZIP from Dough](https://dough.tech/products/spectrum-black), and the R1 download. From the source folder, run
 
 ```sh
-python build.py spectrum_black_es07e91_scaler_fw_1019.zip --compare ES07E91-1.0.19-SDR-R1.bin
+python build.py spectrum_black_es07e91_scaler_fw_1019.zip --compare update.bin
 ```
 
-[build.py](build.py) compares the downloaded BIN to a fresh build byte for byte. [verify.py](verify.py) checks the file hashes, changed offsets and simulated panel commands. To build your own copy, replace `--compare ES07E91-1.0.19-SDR-R1.bin` with `--output my-R1.bin`.
+[build.py](build.py) compares the downloaded BIN to a fresh build byte for byte. [verify.py](verify.py) checks the file hashes, changed offsets and simulated panel commands. To build your own copy, replace `--compare update.bin` with `--output my-R1.bin`.
