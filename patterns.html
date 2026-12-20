@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Full-screen white • Dough Spectrum Black 32</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font:17px/1.5 "Segoe UI",system-ui,sans-serif;color:#f3f6fa;background:#101317}
+body{margin:0}
+main{width:min(860px,92%);margin:auto;padding:clamp(24px,7vh,110px) 0}
+header,footer,.keys,button{display:flex;align-items:center;gap:12px}
+header{font-size:.76rem;letter-spacing:.12em;font-weight:700;color:#91dcca}
+header:before{content:"";width:18px;height:12px;border:2px solid;border-radius:3px}
+h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:650;letter-spacing:-.04em;line-height:1.1;margin:20px 0 12px}
+p{margin:0 0 18px;color:#bfc8d3}
+.panels{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:28px 0 16px}
+button{font:inherit;border:1px solid #404852;background:#1b2027;color:#f4f7fb;text-align:left;padding:22px;border-radius:14px;cursor:pointer;gap:20px}
+button:first-child{background:#1b302f;border-color:#53978c}
+button:hover,button:focus-visible{outline:2px solid #91dcca;outline-offset:2px}
+.mini{display:grid;place-items:center;flex:0 0 26%;aspect-ratio:16 / 9;border-radius:4px;background:#fff;box-shadow:0 0 0 1px #717b88}
+button+button .mini{background:black}
+button+button .mini:before{content:"";background:#fff;width:50%;height:50%}
+button b{font-size:1.1rem;display:block;line-height:1.2;margin-bottom:4px}
+small,.keys,footer{font-size:.85rem;color:#bfc8d3}
+kbd{display:inline-block;padding:1px 7px;background:#262c33;border-radius:5px;font:inherit;color:white}
+.keys,footer{flex-wrap:wrap}
+.keys{gap:8px 24px}
+h2{margin:30px 0 10px;font-size:1.15rem}
+ol{padding-left:1.35rem;margin:8px 0 14px}
+li{padding-left:.35rem;color:#c4ced9;margin-bottom:8px}
+li::marker,a{color:#91dcca}
+strong{color:white;font-weight:600}
+footer{justify-content:space-between;border-top:1px solid #38404a;margin-top:26px;padding-top:16px}
+#test{position:fixed;inset:0;z-index:9;background:#000;cursor:none}
+#test::before{content:"";position:absolute;inset:0;background:#fff}
+#test.quarter::before{inset:25%}
+body.testing{overflow:hidden}
+#alert{color:#ffcd89;margin:10px 0}
+@media(max-width:680px){.panels{grid-template-columns:1fr}button{padding:15px}.mini{max-width:90px}}
+@media(forced-colors:active){#test,.mini{forced-color-adjust:none}}
+</style>
+</head>
+<body>
+<main>
+<header>SPECTRUM BLACK 32 &nbsp; / &nbsp; SDR</header>
+<h1>Full-screen white test</h1>
+<p>Move this window to the Dough with Windows HDR off. Choose a pattern for a 5-second test. Both send the same pure white to the center of the screen.</p>
+<div class="panels">
+ <button type="button" id="full"><span class="mini"></span><span><b>Full screen</b><small>100% white area</small></span></button>
+ <button type="button" id="quarter"><span class="mini"></span><span><b>Center window</b><small>25% white area</small></span></button>
+</div>
+<div class="keys"><span><kbd>Space</kbd> or click to switch</span><span><kbd>Esc</kbd> to exit</span><span>Auto-exit after 5 seconds</span></div>
+<div id="alert" role="status"></div>
+<h2>Compare stock and trial readings</h2>
+<ol>
+ <li>Record your stock readings before making any change. Start at low brightness. Keep the same slider value, picture mode and settings for each comparison.</li>
+ <li>Center a colorimeter on the panel. With the monitor menu closed, take one reading for each pattern at the same elapsed time. Start a fresh five-second test for each reading.</li>
+ <li>Stop if you notice flicker, instability, unexpected heat or visual artifacts. Keep panel protection features enabled.</li>
+</ol>
+<p>Use a calibrated luminance meter for readings in nits. Short tests cannot establish sustained brightness or panel safety. This page can be used with stock firmware alone.</p>
+<footer><span>This page only shows test patterns. It changes no settings.</span>
+<a href="https://cdn.shopify.com/s/files/1/0919/4202/7635/files/spectrum_black_32_user_manual.pdf?v=1747336191#page=30" target="_blank" rel="noopener noreferrer">Dough manual · p. 30 ↗</a></footer>
+</main>
+<div id="test" hidden role="img" aria-label="White test pattern"></div>
+<script>
+const test = document.getElementById('test'), statusBox = document.getElementById('alert');
+let timer, lastButton;
+function stop(){
+  clearTimeout(timer);
+  test.hidden = true;
+  document.body.classList.remove('testing');
+  if (lastButton) lastButton.focus({preventScroll:true});
+  if (document.fullscreenElement === test) document.exitFullscreen().catch(()=>{});
+}
+async function start(quarter){
+  statusBox.textContent = '';
+  lastButton = document.getElementById(quarter ? 'quarter' : 'full');
+  lastButton.blur();
+  test.classList.toggle('quarter',quarter);
+  test.hidden = false;
+  document.body.classList.add('testing');
+  timer = setTimeout(stop,5000);
+  try { await test.requestFullscreen({navigationUI:'hide'}); }
+  catch(e) { stop(); statusBox.textContent='Full screen was unavailable. Open this file directly in Edge or Chrome and try again.'; }
+}
+function swap(){test.classList.toggle('quarter');}
+document.getElementById('full').onclick=()=>start(false);
+document.getElementById('quarter').onclick=()=>start(true);
+test.onclick=swap;
+document.addEventListener('keydown',e=>{
+  if(test.hidden) return;
+  if(e.key==='Escape') stop();
+  if(e.code==='Space'){ e.preventDefault(); if(!e.repeat) swap(); }
+});
+document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement && !test.hidden) stop(); });
+document.addEventListener('visibilitychange',()=>{ if(document.hidden && !test.hidden) stop(); });
+</script>
+</body>
+</html>
