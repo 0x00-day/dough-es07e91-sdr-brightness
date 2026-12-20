@@ -1,0 +1,15 @@
+# Keep vendor material, local builds and device-specific files out of commits.
+*.[bB][iI][nN]
+*.[iI][mM][gG]
+*.[zZ][iI][pP]
+*.[rR][oO][mM]
+*.pdf
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+build/
+dist/
+.DS_Store
+Thumbs.db
